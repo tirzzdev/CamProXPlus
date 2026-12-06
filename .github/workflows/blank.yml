@@ -16,17 +16,15 @@ jobs:
       - name: Checkout source
         uses: actions/checkout@v4
 
-      - name: Extract project ZIP
-        run: unzip -q CamProXPlus_v1.1_GitHub_Actions.zip
+      - name: Extract patched project ZIP
+        run: unzip -q CamProXPlus_v1.1_patched.zip
 
       - name: Align TensorFlow Lite dependencies
         run: |
-          sed -i \
-            -e 's/org.tensorflow:tensorflow-lite:2.17.0/org.tensorflow:tensorflow-lite:2.13.0/' \
-            -e 's/org.tensorflow:tensorflow-lite-gpu:2.17.0/org.tensorflow:tensorflow-lite-gpu:2.13.0/' \
+          sed -i \\
+            -e 's/org.tensorflow:tensorflow-lite:2.17.0/org.tensorflow:tensorflow-lite:2.13.0/' \\
+            -e 's/org.tensorflow:tensorflow-lite-gpu:2.17.0/org.tensorflow:tensorflow-lite-gpu:2.13.0/' \\
             CamProXPlus/app/build.gradle.kts
-
-          echo "TensorFlow Lite dependencies after patch:"
           grep -n "tensorflow-lite" CamProXPlus/app/build.gradle.kts
 
       - name: Set up JDK 17
@@ -45,9 +43,9 @@ jobs:
       - name: Accept licenses and install SDK packages
         run: |
           yes | /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --licenses || true
-          /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --install \
-            "platform-tools" \
-            "platforms;android-35" \
+          /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --install \\
+            "platform-tools" \\
+            "platforms;android-35" \\
             "build-tools;35.0.0"
 
       - name: Set up Gradle 8.9
